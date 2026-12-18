@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop Detector – 免费中英文套话、重复句与 AI 腔检测工具</title>
+<meta name="description" content="用 Slop Detector 检查中文和英文文稿中的模板开头、夸张措辞、空洞术语和重复句。逐句高亮并给出修改建议，支持离线使用、JSON 导出和命令行。">
+<link rel="canonical" href="https://vinvcn.github.io/slop-detect/">
+<link rel="icon" href="icon.svg">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Slop Detector – 中英文套话与重复句检测">
+<meta property="og:description" content="粘贴文稿，逐句定位空泛措辞和重复句。开源免费，文本在本地处理。">
+<meta property="og:url" content="https://vinvcn.github.io/slop-detect/">
+<meta property="og:image" content="https://vinvcn.github.io/slop-detect/preview.png">
+<meta property="og:image:alt" content="Slop Detector 中文文稿高亮与修改建议">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Slop Detector","url":"https://vinvcn.github.io/slop-detect/","inLanguage":"zh-CN","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"免费开源的中英文套话与重复句检测工具。","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/vinvcn/slop-detect/blob/main/LICENSE"}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5vw;max-width:1350px;background:#f7f6ef;color:#192924;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:3px solid;padding:32px 0 18px}
+h1{font:bold clamp(34px,6vw,78px)/1 Georgia,serif;letter-spacing:-.065em;margin:0}
+svg{width:1em;vertical-align:middle;color:#bf402a}
+small,footer,nav{font-size:14px;color:#52635d}
+nav{padding:17px 0}
+button{font:inherit;cursor:pointer;background:none;border:none;padding:6px 10px;color:inherit;border-radius:4px}
+button:hover{background:#e5e6db}
+main{display:grid;grid-template-columns: 1.7fr 1fr;border:1px solid #b9bdb1;background:#fffef9}
+article,aside{padding:clamp(18px,3vw,42px);min-width:0}
+aside{border-left:1px solid #b9bdb1;background:#efefe6}
+h2{font-size:17px;margin:0}
+#proof,textarea{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:21px/2.05 Georgia,"Songti SC","Noto Serif CJK SC",serif;width:100%;color:inherit;margin:28px 0;min-height:300px}
+textarea{background:transparent;padding:8px;border:1px solid #88978d;resize:vertical;height:42vh}
+[hidden]{display:none!important}
+mark{background:#ffdec9;color:inherit;border-bottom:2px solid #bf402a}
+.primary{background:#192924;color:white;padding:9px 21px}
+.primary:hover{background:#21644e}
+strong{font:normal 76px/1 Georgia,serif;letter-spacing:-4px}
+meter{display:block;width:100%;height:9px;margin:14px 0 24px;appearance:none;background:#d8dbcf;border:0}
+meter::-webkit-meter-bar{background:#d8dbcf;border:0;border-radius:0}
+meter::-webkit-meter-optimum-value{background:#bf402a}
+meter::-moz-meter-bar{background:#bf402a}
+#notes{max-height:380px;overflow:auto}
+.note{display:block;border-top:1px solid #c9cdc1;width:100%;text-align:left;border-radius:0;padding:15px 4px;font-size:15px;overflow-wrap:anywhere}
+.note b{color:#a13522}
+.note span{display:block;margin-top:5px}
+.note:hover,mark.active{background:#ffccab}
+footer{padding:22px 0 40px}
+@media(max-width:740px){main{grid-template-columns:1fr}aside{border:0;border-top:1px solid #b9bdb1}#proof,textarea{min-height:160px;font-size:18px}header{padding-top:20px}}
+a{color:#21644e;text-underline-offset:3px}
+section{max-width:74ch;margin:30px 0}
+section p{line-height:1.85}
+</style>
+<header><h1><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><path d="M4 39 48 10 14 49 58 21 29 55 60 41"/></svg> Slop Detector</h1><small>中英文文本校对 · 离线运行</small></header>
+<nav><div>试读样例　<button id="cn">中文</button><button id="en">English</button></div><button id="clear">清空文稿</button></nav>
+<main>
+<article>
+<div class="row"><h2 id="title">原文批注</h2><button class="primary" id="toggle">编辑文稿</button></div>
+<textarea hidden aria-label="待检测文本" placeholder="粘贴中文或英文，右侧批注会自动更新。"></textarea>
+<div id="proof"></div>
+<small id="count"></small>
+</article>
+<aside>
+<div class="row"><h2>冗余评分</h2><small>分数越高，命中越多</small></div>
+<div aria-live="polite"><strong id="score"></strong> / 100</div>
+<meter max="100" aria-label="冗余评分"></meter>
+<div class="row"><h2 id="summary"></h2><button id="save">导出 JSON ↓</button></div>
+<div id="notes"></div>
+</aside>
+</main>
+<section>
+<h2>如何检查中英文文稿里的套话和重复句？</h2>
+<p>点击「清空文稿」，粘贴中文或英文，再点「查看标注」。点击批注能定位到原句。比如「值得注意的是，项目周五上线」可以直接写成「项目周五上线」。</p>
+<h2>高分代表文章是 AI 写的吗？</h2>
+<p>不能据此判断。工具按句检查模板开场、多余引导、夸张措辞、笼统判断、抽象术语和重复句。引用或刻意重复也可能得高分，请结合上下文判断。</p>
+<p>检测在浏览器内完成，导出的 JSON 包含原文。<a href="https://github.com/vinvcn/slop-detect">GitHub 源码</a> · <a href="https://github.com/vinvcn/slop-detect/blob/main/README.zh-CN.md">离线使用与命令行指南</a></p>
+</section>
+<footer><span>按句累加规则分，每句上限 100，全文取平均。评分不判断作者身份或事实真伪。</span><span>v0.1.0 · MIT</span></footer>
+<script src="detector.js"></script>
+<script src="ui.js"></script>
+</html>
