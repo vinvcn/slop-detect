@@ -51,6 +51,14 @@ console.log(report.sentences[0].issues[0].evidence) // 值得一提的是
 
 ## 贡献
 
-在 [detector.js](detector.js) 修改规则，在 [测试](test/detector.test.js) 中加入一个应命中的例子和一个容易误报的反例。运行 node --test 后提交 PR，注明适用语境。请用自拟或已获授权的例句。
+在 [src/detector.ts](src/detector.ts) 修改规则，在 [测试](test/detector.test.js) 中加入一个应命中的例子和一个容易误报的反例。运行 node --test 后提交 PR，注明适用语境。请用自拟或已获授权的例句。
 
 [MIT License](LICENSE)
+
+## v0.2.0 新功能
+
+点击网页的「同义改写」或执行 `echo '减少开支。降低成本。' | node cli.js --semantic`。实验模式在本地比较最近 32 个符合条件的句子，用同义词表归一化后比较词序。命中时后一句加 60 分，原句重复优先。跳过数字、常见否定表达和超过 600 个 UTF-16 单元的句子。未加载向量模型，词表之外的改写和语序变化可能漏检。
+
+用 `--markdown` 忽略常见代码块、行内代码、引用行和网址。导出时仍可能保留这些原文。两个选项默认关闭。API 支持传入 `{semantic:true, markdown:true, weights:{semantic:45}}`。修改源码后运行 `npm ci && npm run build`，同时提交生成的 JS 和类型声明。
+
+[路线图](ROADMAP.md) · [架构](docs/architecture.md) · [SlopBench 评测](bench/README.md)

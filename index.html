@@ -56,10 +56,14 @@ section{max-width:74ch;margin:30px 0}
 section p{line-height:1.85}
 </style>
 <header><h1><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><path d="M4 39 48 10 14 49 58 21 29 55 60 41"/></svg> Slop Detector</h1><small>中英文文本校对 · 离线运行</small></header>
-<nav><div>试读样例　<button id="cn">中文</button><button id="en">English</button></div><button id="clear">清空文稿</button></nav>
+<nav><div>试读样例　<button id="cn">中文</button><button id="en">English</button><button id="paraphrase">同义改写</button></div><button id="clear">清空文稿</button></nav>
 <main>
 <article>
 <div class="row"><h2 id="title">原文批注</h2><button class="primary" id="toggle">编辑文稿</button></div>
+<div class="row" style="margin-top:16px;font-size:14px">
+<label><input type="checkbox" id="semantic"> 同义重复检测（实验）</label>
+<label><input type="checkbox" id="markdown"> 过滤 Markdown 代码、引用和网址</label>
+</div>
 <textarea hidden aria-label="待检测文本" placeholder="粘贴中文或英文，右侧批注会自动更新。"></textarea>
 <div id="proof"></div>
 <small id="count"></small>
@@ -77,9 +81,10 @@ section p{line-height:1.85}
 <p>点击「清空文稿」，粘贴中文或英文，再点「查看标注」。点击批注能定位到原句。比如「值得注意的是，项目周五上线」可以直接写成「项目周五上线」。</p>
 <h2>高分代表文章是 AI 写的吗？</h2>
 <p>不能据此判断。工具按句检查模板开场、多余引导、夸张措辞、笼统判断、抽象术语和重复句。引用或刻意重复也可能得高分，请结合上下文判断。</p>
+<p>实验模式会用小型中英文同义词表比较邻近句子，跳过含数字或常见否定词的句子。点击「同义改写」查看示例。</p>
 <p>检测在浏览器内完成，导出的 JSON 包含原文。<a href="https://github.com/vinvcn/slop-detect">GitHub 源码</a> · <a href="https://github.com/vinvcn/slop-detect/blob/main/README.zh-CN.md">离线使用与命令行指南</a></p>
 </section>
-<footer><span>按句累加规则分，每句上限 100，全文取平均。评分不判断作者身份或事实真伪。</span><span>v0.1.0 · MIT</span></footer>
+<footer><span>按句累加规则分，每句上限 100，全文取平均。评分不判断作者身份或事实真伪。</span><span>v0.2.0 · MIT</span></footer>
 <script src="detector.js"></script>
 <script src="ui.js"></script>
 </html>

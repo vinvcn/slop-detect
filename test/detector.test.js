@@ -55,3 +55,61 @@ test('CLI invalid input', () => {
   assert.equal(cli('').status,2)
   assert.equal(cli('ok','--fail-on','0').status,2)
 })
+
+const pairs = require('../bench/fixtures.json')
+for (const [index,[lang,expected,a,b]] of pairs.entries()) {
+  test('pair ' + (index+1) + ' ' + lang, () => {
+    const s = analyze(a + '\n' + b, {semantic:true}).sentences[1]
+    const found = s.issues.find(i => i.id === 'semantic')
+    // Explicitly track known misses, including meaning outside the lexicon.
+    assert.equal(Boolean(found), expected && ![5,13].includes(index+1))
+    if (found) assert.equal(found.relatedSentence, 1)
+  })
+}
+test('opt in and exact match priority', () => {
+  assert.equal(analyze('减少费用。降低成本。').score,0)
+  const r = analyze('Reduce costs. Reduce costs.', {semantic:true})
+  assert.deepEqual(r.sentences[1].issues.map(i => i.id),['repeat'])
+})
+test('CLI uses offline options', () => {
+  const r = cli('> 众所周知。\n减少费用。降低成本。','--json','--markdown','--semantic')
+  assert.equal(JSON.parse(r.stdout).score,30)
+})
+test('Markdown preserves original UTF-16 spans', () => {
+  const text = '> 众所周知\r\n~~~js\n赋能\n~~~\n😀 `赋能` 前所未有。 https://example.org/赋能'
+  const r = analyze(text,{markdown:true})
+  assert.equal(r.sentences.length,1)
+  assert.equal(r.score,30)
+  assert.equal(r.sentences[0].issues[0].start,text.indexOf('前所'))
+})
+test('reject invalid tuning and duplicate ids', () => {
+  assert.throws(() => analyze('ok',{weights:{repeat:-5}}),RangeError)
+  assert.throws(() => analyze('ok',{rules:[['buzz',10,/ok/,'test','hint']]}),RangeError)
+})
+test('custom rule across sentences', () => {
+  const r = analyze('wow! wow!',{rules:[['wow',10,/wow/g,'test','hint']],weights:{wow:15}})
+  assert.equal(r.score,15)
+})
+
+const triggers = {
+  opening:['在这个时代','在如今的世界里',"in today's world",'In today’s digital era'],
+  filler:['众所周知','值得注意的是','As we all know','Needless to say'],
+  hype:['前所未有','颠覆性','Unprecedented','game-changing'],
+  vague:['至关重要','重要意义','play a crucial role','of paramount importance'],
+  buzz:['降本增效','协同增效','drive innovation','leverage synergies']
+}
+for (const [id, phrases] of Object.entries(triggers)) {
+  for (const phrase of phrases) {
+    test('offset and weight ' + phrase, () => {
+      const r = analyze('😀 ' + phrase + '。',{weights:{[id]:17}})
+      assert.equal(r.score,17)
+      assert.equal(r.sentences[0].issues[0].start,3)
+    })
+    for (const pattern of ['> {}','`{}`','~~~md\n{}\n~~~']) {
+      test('ignore ' + phrase + ' in ' + pattern.split('\n')[0], () => {
+        const text = pattern.replace('{}',phrase) + '\nOK.'
+        assert.equal(analyze(text,{markdown:true}).score,0)
+      })
+    }
+  }
+}

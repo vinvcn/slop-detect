@@ -4,7 +4,7 @@ English and Chinese reports are welcome. Use invented or permissioned examples. 
 
 1. Fork this repository and create a branch from main.
 2. Open index.html locally. No dependency installation is required.
-3. For rule changes, edit detector.js and add a positive case and a counterexample in test/detector.test.js. Check offsets with mixed Chinese and English text. Keep matching time bounded on long input.
+3. For rule changes, edit src/detector.ts and run `npm ci && npm run build` and add a positive case and a counterexample in test/detector.test.js. Check offsets with mixed Chinese and English text. Keep matching time bounded on long input.
 4. Run `node --test` on Node.js 18+ and check the browser editor, highlights and JSON export if you changed the UI.
 5. Explain the use case, expected score changes and false positives in your pull request. Update both READMEs when changing public behavior.
 

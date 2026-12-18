@@ -1,0 +1,22 @@
+[
+  ["zh",true,"我们需要提高工作效率。","我们必须让工作变得更加高效。"],
+  ["zh",true,"我们应该降低成本。","我们需要减少开支。"],
+  ["zh",true,"企业应当保障客户隐私。","公司应该保护顾客隐私。"],
+  ["zh",true,"提高服务品质。","提升服务质量。"],
+  ["zh",true,"我们得把预算压下来。","我们需要减少开支。"],
+  ["zh",false,"提高工作效率。","降低工作效率。"],
+  ["zh",false,"提高工作效率。","不要提高工作效率。"],
+  ["zh",false,"成本降低了 10%。","成本降低了 25%。"],
+  ["zh",false,"顾客保护企业。","企业保护顾客。"],
+  ["zh",false,"减少费用。","缩短响应时间。"],
+  ["en",true,"We should cut costs.","We need to reduce expenses."],
+  ["en",true,"Protect customer data.","Safeguard client data."],
+  ["en",true,"Improve service quality.","Boost the quality of service."],
+  ["en",true,"We must shorten response time.","We should reduce reply time."],
+  ["en",true,"Increase efficiency.","Boost efficiency."],
+  ["en",false,"Reduce costs.","Increase costs."],
+  ["en",false,"Increase efficiency.","Never increase efficiency."],
+  ["en",false,"Cut costs by 5%.","Cut costs by 10%."],
+  ["en",false,"Customers protect companies.","Companies protect customers."],
+  ["en",false,"Reduce costs.","Reduce reply time."]
+]

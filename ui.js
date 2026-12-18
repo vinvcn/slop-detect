@@ -5,7 +5,10 @@ const proof = $('#proof')
 let report
 function render() {
   const text = editor.value
-  report = analyze(text)
+  report = SlopDetector.analyze(text, {
+    semantic: $('#semantic').checked,
+    markdown: $('#markdown').checked
+  })
   $('#score').textContent = report.score ?? '—'
   $('meter').value = report.score ?? 0
   $('#save').disabled = report.score === null
@@ -66,6 +69,12 @@ $('#cn').onclick = () => loadSample('在当今快速发展的数字化时代，�
 $('#en').onclick = () => loadSample("In today’s fast-paced world, our revolutionary tools drive innovation.\n\nLast month, we cut the build time from 42 seconds to 16 seconds.")
 $('#clear').onclick = () => loadSample('')
 $('#toggle').onclick = () => edit(editor.hidden)
+$('#semantic').onchange = render
+$('#markdown').onchange = render
+$('#paraphrase').onclick = () => {
+  $('#semantic').checked = true
+  loadSample('我们需要提高工作效率。提升工作的效率非常重要。我们必须让工作变得更加高效。\n\n上周，团队将构建时间从 42 秒缩短到 16 秒。')
+}
 editor.oninput = render
 $('#save').onclick = () => {
   const link = document.createElement('a')

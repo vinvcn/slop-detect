@@ -60,3 +60,21 @@ Each category counts once per sentence. Sentence scores cap at 100. The document
 ## Contributing
 
 Send a [false positive or missed phrase](https://github.com/vinvcn/slop-detect/issues/new/choose) with a public example. See the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md) and [changelog](CHANGELOG.md).
+
+## New in v0.2.0
+
+[Roadmap](ROADMAP.md) · [Architecture](docs/architecture.md) · [SlopBench](bench/README.md)
+
+Try **同义改写** in the browser or run `echo 'Cut costs. Reduce expenses.' | node cli.js --semantic`. The opt-in synonym dictionary flags the second sentence for 60 points. It checks the last 32 eligible entries, skips numeric and common negative statements and misses many paraphrases. No embedding model is loaded. Add `--markdown` to mask simple code spans, fences, quotes and URLs.
+
+```js
+const { analyze } = require('./detector')
+const options = {
+  semantic: true, markdown: true,
+  weights: { semantic: 45 },
+  rules: [['fluff', 15, /world-class/i, 'Hype', 'Add a comparison.']]
+}
+console.log(analyze('Cut costs. Reduce expenses.', options))
+```
+
+Developers can rebuild with `npm ci && npm run build`. Commit generated JS and types. Run `npm test` and `npm run bench` before publishing.
