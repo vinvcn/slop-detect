@@ -1,0 +1,40 @@
+{
+  "name": "slop-detect",
+  "version": "0.1.0",
+  "description": "Offline Chinese and English prose linter for filler and repetition",
+  "license": "MIT",
+  "main": "detector.js",
+  "bin": {
+    "slop": "./cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "homepage": "https://vinvcn.github.io/slop-detect/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinvcn/slop-detect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vinvcn/slop-detect/issues"
+  },
+  "keywords": [
+    "slop-detector",
+    "ai-slop",
+    "prose-linter",
+    "chinese",
+    "writing",
+    "text-analysis",
+    "cli"
+  ],
+  "files": [
+    "cli.js",
+    "detector.js",
+    "index.html",
+    "ui.js",
+    "icon.svg"
+  ]
+}
